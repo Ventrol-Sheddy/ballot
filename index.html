@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organization Voting Ballot 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    
+    .ballot {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+    
+    h1 { 
+      font-size: 2.25rem; 
+      margin-bottom: .5rem; 
+      color: #1e40af;
+      text-align: center;
+    }
+    
+    .subtitle { 
+      color: #64748b; 
+      margin-bottom: 2.5rem;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    
+    fieldset {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    legend {
+      font-weight: 700;
+      font-size: 1.5rem;
+      padding: 0 .75rem;
+      color: #1e293b;
+    }
+    
+    .position { 
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .position:last-child { 
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .position h3 {
+      font-size: 1.2rem;
+      margin-bottom: .25rem;
+      color: #0f172a;
+    }
+    
+    .desc {
+      font-size: .95rem;
+      color: #475569;
+      margin-bottom: 1.25rem;
+    }
+    
+    .candidates {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .candidate {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .2s;
+      background: #f8fafc;
+    }
+    
+    .candidate:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+    
+    .candidate input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      margin-right: 1rem;
+      accent-color: #3b82f6;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    
+    .candidate-name { 
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    
+    .write-in {
+      margin-top: 1rem;
+    }
+    
+    .write-in label {
+      display: block;
+      font-size: .9rem;
+      color: #64748b;
+      margin-bottom: .5rem;
+    }
+    
+    .write-in input {
+      width: 100%;
+      padding: .875rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color .2s;
+    }
+    
+    .write-in input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    
+    .submit-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 2px solid #e2e8f0;
+    }
+    
+    button {
+      width: 100%;
+      padding: 1.25rem;
+      background: #1e40af;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    
+    button:hover { background: #1e3a8a; }
+    button:active { transform: scale(.98); }
+  </style>
+</head>
+<body>
+  <form class="ballot">
+    <h1>Organization Elections 2026</h1>
+    <p class="subtitle">Select one candidate for each position. Leave blank to abstain.</p>
+    
+    <!-- EXECUTIVE POSITIONS -->
+    <fieldset>
+      <legend>Executive Positions</legend>
+      
+      <div class="position">
+        <h3>President</h3>
+        <p class="desc">Leads meetings, sets vision, chief spokesperson</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="president" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="president" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="president_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Vice President</h3>
+        <p class="desc">Supports president, fills in when absent, special projects</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="vp" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="vp" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="vp_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Secretary</h3>
+        <p class="desc">Meeting minutes, records, correspondence, scheduling</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="secretary" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="secretary" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="secretary_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Treasurer</h3>
+        <p class="desc">Budget, finances, dues, financial reports</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="treasurer" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="treasurer" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="treasurer_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Parliamentarian</h3>
+        <p class="desc">Ensures rules/bylaws followed, manages voting procedure</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="parliamentarian" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="parliamentarian" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="parliamentarian_writein" placeholder="Enter name">
+        </div>
+      </div>
+    </fieldset>
+    
+    <!-- DIRECTOR/BOARD POSITIONS -->
+    <fieldset>
+      <legend>Director/Board Positions</legend>
+      
+      <div class="position">
+        <h3>Director of Communications/PR</h3>
+        <p class="desc">Social media, announcements, external outreach</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="comms" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="comms" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="comms_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Director of Events</h3>
+        <p class="desc">Plans, budgets, and runs major events</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="events" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="events" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="events_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Director of Membership</h3>
+        <p class="desc">Recruitment, onboarding, member retention</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="membership" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="membership" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="membership_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Director of Fundraising</h3>
+        <p class="desc">Sponsorships, donations, revenue generation</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="fundraising" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="fundraising" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="fundraising_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Director of Technology</h3>
+        <p class="desc">Website, email, tech tools, livestreams</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="tech" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="tech" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="tech_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Director of Diversity & Inclusion</h3>
+        <p class="desc">Ensures representation, accessibility, equity initiatives</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="dei" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="dei" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="dei_writein" placeholder="Enter name">
+        </div>
+      </div>
+    </fieldset>
+    
+    <!-- REPRESENTATIVE POSITIONS -->
+    <fieldset>
+      <legend>Representative Positions</legend>
+      
+      <div class="position">
+        <h3>Freshman Representative</h3>
+        <p class="desc">Voice for first-year members</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="freshman_rep" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="freshman_rep" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="freshman_rep_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Sophomore Representative</h3>
+        <p class="desc">Voice for second-year members</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="sophomore_rep" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="sophomore_rep" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="sophomore_rep_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Junior Representative</h3>
+        <p class="desc">Voice for third-year members</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="junior_rep" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="junior_rep" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="junior_rep_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Senior Representative</h3>
+        <p class="desc">Voice for fourth-year members</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="senior_rep" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="senior_rep" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="senior_rep_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Committee Chair</h3>
+        <p class="desc">Leads a specific committee: Social, Academic, Service</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="committee_chair" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="committee_chair" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="committee_chair_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>General Member Representative</h3>
+        <p class="desc">At-large voice for all members</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="general_rep" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="general_rep" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="general_rep_writein" placeholder="Enter name">
+        </div>
+      </div>
+    </fieldset>
+    
+    <!-- SPECIALIZED POSITIONS -->
+    <fieldset>
+      <legend>Specialized Positions</legend>
+      
+      <div class="position">
+        <h3>Historian</h3>
+        <p class="desc">Photos, archives, keeps organizational history</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="historian" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="historian" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="historian_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Sergeant-at-Arms</h3>
+        <p class="desc">Maintains order in meetings, timekeeping</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="sergeant" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="sergeant" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="sergeant_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Webmaster/Social Media Manager</h3>
+        <p class="desc">Runs digital presence</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="webmaster" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="webmaster" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="webmaster_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Community Service Coordinator</h3>
+        <p class="desc">Volunteer opportunities, partnerships</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="service" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="service" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="service_writein" placeholder="Enter name">
+        </div>
+      </div>
+      
+      <div class="position">
+        <h3>Auditor</h3>
+        <p class="desc">Reviews treasurer's books, ensures transparency</p>
+        <div class="candidates">
+          <label class="candidate">
+            <input type="radio" name="auditor" value="candidate1">
+            <span class="candidate-name">Candidate 1</span>
+          </label>
+          <label class="candidate">
+            <input type="radio" name="auditor" value="candidate2">
+            <span class="candidate-name">Candidate 2</span>
+          </label>
+        </div>
+        <div class="write-in">
+          <label>Write-in option</label>
+          <input type="text" name="auditor_writein" placeholder="Enter name">
+        </div>
+      </div>
+    </fieldset>
+    
+    <div class="submit-section">
+      <button type="submit">Submit Ballot</button>
+    </div>
+  </form>
+</body>
+</html
